@@ -95,12 +95,12 @@ app.post('/api/chat', async (req, res) => {
 });
 
 // ── HEALTH CHECK ───────────────────────────────────────────────
-app.get('/healthz', (_req, res) => res.json({ ok: true, keyConfigured: Boolean(VENICE_KEY) }));
+app.get('/healthz', (_req, res) => res.json({ ok: true, keyConfigured: Boolean(ENV_VENICE_KEY) }));
 
 // ── STATIC APP ─────────────────────────────────────────────────
 app.use(express.static(__dirname, { extensions: ['html'] }));
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 app.listen(PORT, () => {
-  console.log(`FABLE running on port ${PORT}  (Venice key ${VENICE_KEY ? 'configured ✓' : 'MISSING ✗'})`);
+  console.log(`FABLE running on port ${PORT}  (Venice key ${ENV_VENICE_KEY ? 'configured ✓' : 'MISSING ✗'})`);
 });
